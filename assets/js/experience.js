@@ -104,42 +104,11 @@
   }
   window.addEventListener("scroll", onScrollDir, { passive: true });
 
-  /* ---------- Custom Cursor ---------- */
-  if (finePointer) {
-    var cursor = document.createElement("div");
-    cursor.className = "xp-cursor";
-    document.body.appendChild(cursor);
-    var cx = -100, cy = -100, tx = -100, ty = -100, cursorSeen = false;
-    window.addEventListener("mousemove", function (e) {
-      tx = e.clientX; ty = e.clientY;
-      if (!cursorSeen) { cursorSeen = true; cx = tx; cy = ty; cursor.classList.add("is-visible"); }
-    }, { passive: true });
-    gsap.ticker.add(function () {
-      cx += (tx - cx) * 0.16;
-      cy += (ty - cy) * 0.16;
-      cursor.style.transform = "translate(" + (cx - 17) + "px," + (cy - 17) + "px)";
-    });
-    document.addEventListener("mouseover", function (e) {
-      if (e.target.closest("a, button, input, label, .xp-rail-item")) cursor.classList.add("is-hover");
-    });
-    document.addEventListener("mouseout", function (e) {
-      if (e.target.closest("a, button, input, label, .xp-rail-item")) cursor.classList.remove("is-hover");
-    });
-  }
-
-  /* ---------- Magnetische Buttons ---------- */
-  if (finePointer) {
-    document.querySelectorAll("[data-magnetic]").forEach(function (btn) {
-      var qx = gsap.quickTo(btn, "x", { duration: 0.4, ease: "power3.out" });
-      var qy = gsap.quickTo(btn, "y", { duration: 0.4, ease: "power3.out" });
-      btn.addEventListener("mousemove", function (e) {
-        var r = btn.getBoundingClientRect();
-        qx((e.clientX - (r.left + r.width / 2)) * 0.22);
-        qy((e.clientY - (r.top + r.height / 2)) * 0.32);
-      });
-      btn.addEventListener("mouseleave", function () { qx(0); qy(0); });
-    });
-  }
+  /* Custom Cursor und magnetische Buttons wurden entfernt: der Magnet-Effekt
+     berechnete bei jeder (auch durch Scrollen synthetisch ausgelösten) Mausbewegung
+     die Button-Position gegen einen bereits durch den vorherigen Versatz verschobenen
+     getBoundingClientRect() neu — das erzeugte das Aufschaukeln beim Scrollen und
+     kostete zusätzlich laufend Rechenzeit. */
 
   /* ---------- Intro: Loader → Hero ---------- */
   var heroEyebrow = document.querySelector(".xp-hero-eyebrow");
