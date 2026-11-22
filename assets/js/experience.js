@@ -179,53 +179,13 @@
     });
   });
 
-  /* ---------- Mission: Worte gewinnen an Gewicht ---------- */
-  var missionLead = document.querySelector("[data-emphasis]");
-  if (missionLead) {
-    var mWords = splitWords(missionLead);
-    gsap.set(mWords, { opacity: 0.22 });
-    gsap.to(mWords, {
-      opacity: 1,
-      stagger: 0.06,
-      ease: "none",
-      scrollTrigger: {
-        trigger: missionLead,
-        start: "top 80%",
-        end: "bottom 42%",
-        scrub: 0.4
-      }
-    });
-  }
-
-  /* Missions-Linie zeichnet sich beim Vorbeiscrollen */
-  var missionLine = document.querySelector(".xp-line-mission .xp-line-path");
-  if (missionLine) {
-    drawSetup(missionLine);
-    gsap.to(missionLine, {
-      strokeDashoffset: 0,
-      ease: "none",
-      scrollTrigger: { trigger: ".xp-mission", start: "top 70%", end: "bottom 60%", scrub: 0.5 }
-    });
-  }
-
-  /* Founder: Foto öffnet sich, Zitat folgt */
-  var founderPhoto = document.querySelector(".xp-founder-photo");
-  if (founderPhoto) {
-    var founderImg = founderPhoto.querySelector("img");
-    gsap.set(founderPhoto, { clipPath: "inset(14% 14% 14% 14% round 24px)", opacity: 0 });
-    if (founderImg) gsap.set(founderImg, { scale: 1.18 });
-    gsap.timeline({
-      scrollTrigger: { trigger: founderPhoto, start: "top 82%", once: true }
-    })
-      .to(founderPhoto, { clipPath: "inset(0% 0% 0% 0% round 24px)", opacity: 1, duration: 1.15, ease: "power3.inOut" })
-      .to(founderImg, { scale: 1, duration: 1.3, ease: "power2.out" }, 0);
-  }
-  var founderKoru = document.querySelector(".xp-founder-koru path");
-  if (founderKoru) {
-    drawSetup(founderKoru);
-    gsap.to(founderKoru, {
+  /* ---------- Mission: der kleine Koru am Zitat zeichnet sich ---------- */
+  var quoteKoru = document.querySelector(".ld-quote-koru path");
+  if (quoteKoru) {
+    drawSetup(quoteKoru);
+    gsap.to(quoteKoru, {
       strokeDashoffset: 0, duration: 1.1, ease: "power2.inOut",
-      scrollTrigger: { trigger: ".xp-founder-note", start: "top 80%", once: true }
+      scrollTrigger: { trigger: ".ld-quote", start: "top 82%", once: true }
     });
   }
 
@@ -292,7 +252,7 @@
     });
   }
 
-  /* ---------- Finale: der Koru vollendet sich ---------- */
+  /* ---------- Newsletter: der Koru vollendet sich ---------- */
   var finaleKoru = document.querySelector(".xp-finale-koru-path");
   if (finaleKoru) {
     drawSetup(finaleKoru);
@@ -300,34 +260,16 @@
       strokeDashoffset: 0,
       duration: 2.1,
       ease: "power2.inOut",
-      scrollTrigger: { trigger: ".xp-finale", start: "top 62%", once: true }
+      scrollTrigger: { trigger: ".ld-newsletter", start: "top 62%", once: true }
     });
   }
 
-  /* ---------- Zahlen zählen hoch (Partner-Statistiken) ---------- */
-  document.querySelectorAll("[data-count]").forEach(function (el) {
-    var target = parseFloat(el.getAttribute("data-count"));
-    if (isNaN(target)) return;
-    var prefix = el.getAttribute("data-prefix") || "";
-    var state = { v: 0 };
-    el.textContent = prefix + "0";
-    gsap.to(state, {
-      v: target,
-      duration: 1.8,
-      ease: "power2.out",
-      scrollTrigger: { trigger: el, start: "top 86%", once: true },
-      onUpdate: function () {
-        el.textContent = prefix + Math.round(state.v).toLocaleString("de-DE");
-      }
-    });
-  });
-
   /* ---------- Footer: ruhiger Auftritt ---------- */
-  var footerCols = document.querySelectorAll(".xp-footer .footer-grid > div");
-  if (footerCols.length) {
-    gsap.fromTo(footerCols, { opacity: 0, y: 22 }, {
+  var footerParts = document.querySelectorAll(".ld-footer-row, .ld-footer-bottom");
+  if (footerParts.length) {
+    gsap.fromTo(footerParts, { opacity: 0, y: 18 }, {
       opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.1,
-      scrollTrigger: { trigger: ".xp-footer", start: "top 92%", once: true }
+      scrollTrigger: { trigger: ".ld-footer", start: "top 94%", once: true }
     });
   }
 

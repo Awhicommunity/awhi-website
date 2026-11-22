@@ -1,0 +1,281 @@
+/* ============================================================
+   AWHI — Landing Layer
+   Einseitige Landing Page: redaktionelle Sektionen (Mission,
+   Stand heute, Newsletter, Footer). Ruhig, linksbündig,
+   viel Weißraum. Preloader, Hero-Rotation, Phasen-Reise und
+   Newsletter-Formular kommen unverändert aus style.css /
+   experience.css.
+   Keine Gradients, kein Glas, kein Glow — CI-Regel.
+   ============================================================ */
+
+/* ---------- Gemeinsame Satzbreite & Typo-Hierarchie ---------- */
+.ld-reading { max-width: 40rem; }
+
+.ld-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.028em;
+  color: var(--ink);
+  margin: 0 0 var(--space-lg);
+  max-width: 20ch;
+}
+.ld-h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 var(--space-sm);
+}
+
+/* Fließtext: großzügiger Zeilenabstand, ruhige Farbe */
+.ld-prose p {
+  font-size: clamp(1.02rem, 1.25vw, 1.12rem);
+  line-height: 1.78;
+  color: var(--ink-soft);
+  margin: 0 0 1.45em;
+  max-width: 38rem;
+}
+.ld-prose p:last-child { margin-bottom: 0; }
+
+.ld-lead {
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem) !important;
+  line-height: 1.6 !important;
+  color: var(--ink) !important;
+  font-weight: 500;
+}
+
+/* ============================================================
+   MISSION / VISION
+   ============================================================ */
+.ld-mission { padding-block: clamp(5.5rem, 13vh, 9rem); }
+
+.ld-quote {
+  margin: clamp(3rem, 7vh, 4.5rem) 0 0;
+  padding: 0 0 0 clamp(1.25rem, 3vw, 2rem);
+  border-left: 2px solid var(--terracotta);
+  max-width: 34rem;
+}
+.ld-quote-koru {
+  width: 30px;
+  height: 30px;
+  color: var(--terracotta);
+  display: block;
+  margin-bottom: var(--space-sm);
+}
+.ld-quote p {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  line-height: 1.38;
+  letter-spacing: -0.018em;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* ============================================================
+   STAND HEUTE / WAS WIR BRAUCHEN
+   Definitionslisten statt Karten: Label links, Inhalt rechts.
+   ============================================================ */
+.ld-status {
+  padding-block: clamp(5.5rem, 13vh, 9rem);
+  background: var(--cream-alt);
+}
+
+.ld-timeline,
+.ld-needs {
+  margin: clamp(2.5rem, 6vh, 4rem) 0 0;
+  max-width: 58rem;
+}
+.ld-timeline-row,
+.ld-need {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  gap: clamp(1rem, 4vw, 3rem);
+  padding-block: clamp(1.5rem, 3.5vh, 2.1rem);
+  border-top: 1px solid var(--line);
+}
+.ld-timeline-row:last-child,
+.ld-need:last-child { border-bottom: 1px solid var(--line); }
+
+.ld-timeline dt,
+.ld-needs dt {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  margin: 0;
+  padding-top: 0.18em;
+}
+.ld-timeline dd,
+.ld-needs dd {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.72;
+  color: var(--ink-soft);
+  max-width: 44ch;
+}
+
+/* "Läuft" bekommt als einziger Schritt den Akzent — markiert den Jetzt-Punkt */
+.ld-timeline-row:first-child dt { color: var(--terracotta-deep); }
+
+/* Platzhalter, die Joshua selbst füllt — sichtbar, aber nicht laut */
+.ld-ph {
+  display: inline;
+  color: var(--ink-faint);
+  background: rgba(194, 112, 76, 0.07);
+  box-shadow: inset 0 -1px 0 rgba(194, 112, 76, 0.28);
+  padding: 0.08em 0.3em;
+  border-radius: 3px;
+}
+
+.ld-needs-head { margin-top: clamp(3.5rem, 8vh, 5.5rem); }
+.ld-needs-head p {
+  font-size: 1rem;
+  line-height: 1.72;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.ld-contact-line {
+  margin: clamp(2.5rem, 5vh, 3.5rem) 0 0;
+  max-width: 40rem;
+  font-size: 1rem;
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+.ld-contact-line a {
+  color: var(--terracotta-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+/* ============================================================
+   NEWSLETTER
+   ============================================================ */
+.ld-newsletter {
+  position: relative;
+  overflow: hidden;
+  background: var(--accent-deep);
+  padding-block: clamp(5.5rem, 13vh, 9rem);
+}
+.ld-newsletter-koru {
+  position: absolute;
+  right: -7%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(46vw, 520px);
+  aspect-ratio: 1;
+  color: rgba(251, 246, 241, 0.15);
+  pointer-events: none;
+}
+.ld-newsletter .container { position: relative; z-index: 1; }
+.ld-newsletter-h { color: var(--cream); max-width: 16ch; }
+.ld-newsletter-lead {
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  line-height: 1.65;
+  color: rgba(251, 246, 241, 0.84);
+  margin: 0 0 var(--space-lg);
+  max-width: 38ch;
+}
+
+/* Formular linksbündig statt zentriert — passt zum Satzbild der Seite */
+.ld-newsletter .signup-form {
+  margin: 0;
+  max-width: 34rem;
+  justify-content: flex-start;
+}
+.ld-newsletter .signup-form input[type="email"] {
+  transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+.ld-newsletter .signup-form input[type="email"]:focus {
+  outline: none;
+  border-color: var(--cream);
+  background: rgba(251, 246, 241, 0.12);
+  box-shadow: 0 0 0 4px rgba(251, 246, 241, 0.18);
+}
+/* Datenschutz-Hinweis klein und ruhig unter dem Feld */
+.ld-newsletter .form-consent {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: rgba(251, 246, 241, 0.72);
+  max-width: 40ch;
+}
+.ld-newsletter .form-recaptcha { justify-content: flex-start; }
+.ld-newsletter .form-feedback { text-align: left; max-width: 40ch; }
+.ld-newsletter .form-feedback.is-success { color: #EAD9C8; }
+
+/* ============================================================
+   FOOTER — nur Impressum, Datenschutz, Kontakt
+   ============================================================ */
+.ld-footer { padding-block: clamp(3rem, 7vh, 4.5rem) clamp(2rem, 4vh, 3rem); }
+.ld-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+}
+.ld-footer-brand { margin: 0; }
+.ld-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1rem, 3vw, 2rem);
+  font-size: 0.92rem;
+}
+.ld-footer-links a {
+  color: var(--ink-soft);
+  transition: color 0.2s ease;
+}
+.ld-footer-links a:hover,
+.ld-footer-links a:focus-visible { color: var(--terracotta-deep); }
+
+.ld-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--line);
+  font-size: 0.82rem;
+  color: var(--ink-faint);
+}
+.ld-footer-social { display: inline-flex; gap: 0.9em; }
+.ld-footer-social a {
+  display: inline-flex;
+  color: var(--ink-faint);
+  transition: color 0.2s ease;
+}
+.ld-footer-social a:hover,
+.ld-footer-social a:focus-visible { color: var(--terracotta-deep); }
+
+/* ============================================================
+   RESPONSIV — Lesbarkeit zuerst, bis 360 px
+   ============================================================ */
+@media (max-width: 760px) {
+  .ld-timeline-row,
+  .ld-need {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .ld-timeline dt,
+  .ld-needs dt { padding-top: 0; }
+  .ld-timeline dd,
+  .ld-needs dd { max-width: none; }
+  .ld-newsletter-koru { right: -22%; width: 78vw; opacity: 0.8; }
+  .ld-footer-row { align-items: flex-start; }
+}
+
+@media (max-width: 420px) {
+  .ld-h2 { max-width: none; }
+  .ld-newsletter-h { max-width: none; }
+  .ld-prose p { max-width: none; }
+  .ld-quote { padding-left: 1rem; }
+}
