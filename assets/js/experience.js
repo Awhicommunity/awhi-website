@@ -92,17 +92,7 @@
 
   /* ---------- Header: verstecken beim Runter-, zeigen beim Hochscrollen ---------- */
   var header = document.querySelector(".site-header");
-  var lastY = window.scrollY;
-  function onScrollDir() {
-    var y = window.scrollY;
-    var navOpen = document.querySelector(".nav-links.is-open");
-    if (header && !navOpen) {
-      if (y > 420 && y > lastY + 4) header.classList.add("nav-hidden");
-      else if (y < lastY - 4 || y < 420) header.classList.remove("nav-hidden");
-    }
-    lastY = y;
-  }
-  window.addEventListener("scroll", onScrollDir, { passive: true });
+  /* Header bleibt beim Scrollen sichtbar (Kontakt-Button jederzeit erreichbar). */
 
   /* Custom Cursor und magnetische Buttons wurden entfernt: der Magnet-Effekt
      berechnete bei jeder (auch durch Scrollen synthetisch ausgelösten) Mausbewegung
