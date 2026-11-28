@@ -294,3 +294,33 @@
   .ld-prose p { max-width: none; }
   .ld-cta-actions .btn { width: 100%; }
 }
+
+/* ---------- Stand-Sektion: zweispaltiger Satz statt gestapelter Block ----------
+   Überschrift links, Text und Kontakt rechts. Ein Textgrad, kein
+   übergroßer Einleitungsabsatz, Label in normaler Schreibweise. */
+.ld-split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+.ld-status .eyebrow {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--terracotta-deep);
+}
+.ld-status .ld-h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); max-width: 16ch; margin-bottom: 0; }
+.ld-status .ld-lead {
+  font-size: 1.02rem !important;
+  line-height: 1.75 !important;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--ink-soft) !important;
+  margin-bottom: 1.35em !important;
+}
+.ld-status .ld-cta-block { border-top: 1px solid var(--line); margin-top: clamp(2.25rem, 5vh, 3rem); }
+@media (max-width: 860px) {
+  .ld-split { grid-template-columns: 1fr; }
+}
