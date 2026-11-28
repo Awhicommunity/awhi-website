@@ -188,6 +188,20 @@
       var feedback = form.querySelector(".form-feedback") || (form.parentElement && form.parentElement.querySelector(".form-feedback"));
 
       if (hasBackend) {
+        // Google reCAPTCHA erst laden, wenn jemand das Formular benutzt (Datenschutz).
+        var captchaRequested = false;
+        var loadCaptcha = function () {
+          if (captchaRequested) return;
+          captchaRequested = true;
+          var script = document.createElement("script");
+          script.src = "https://www.google.com/recaptcha/api.js";
+          script.async = true;
+          script.onerror = function () { captchaRequested = false; script.remove(); };
+          document.head.appendChild(script);
+        };
+        form.addEventListener("focusin", loadCaptcha);
+        form.addEventListener("pointerdown", loadCaptcha);
+
         // Real backend (CleverReach) validates + submits via its own script, into a hidden
         // iframe — errors returned there are invisible to the user, so we must catch the
         // obvious failure cases (missing consent, unsolved reCAPTCHA) ourselves beforehand.
@@ -206,7 +220,10 @@
           }
           if (consentLabel) consentLabel.classList.remove("is-invalid");
 
-          if (typeof grecaptcha !== "undefined" && !grecaptcha.getResponse().length) {
+          var captchaSolved = false;
+          try { captchaSolved = grecaptcha.getResponse().length > 0; } catch (err) { /* noch nicht geladen */ }
+          if (!captchaSolved) {
+            loadCaptcha();
             e.preventDefault();
             feedback.textContent = "Bitte bestätige das reCAPTCHA-Häkchen (\"Ich bin kein Roboter\").";
             feedback.classList.add("is-error", "is-visible");

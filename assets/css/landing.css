@@ -337,3 +337,12 @@
 @media (max-width: 420px) {
   .ld-cta-btn { width: 100%; }
 }
+
+/* Hinweis zum nachgeladenen reCAPTCHA */
+.ld-newsletter .form-captcha-note {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: rgba(251, 246, 241, 0.68);
+}
