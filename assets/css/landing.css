@@ -234,3 +234,21 @@
   .ld-avatars { max-width: 24rem; }
   .ld-footer-row { align-items: flex-start; }
 }
+
+/* Koru im Newsletter: zeichnet sich beim Hineinscrollen (experience.js) */
+.ld-newsletter { position: relative; overflow: hidden; }
+.ld-newsletter .container { position: relative; z-index: 1; }
+.ld-newsletter-koru {
+  position: absolute;
+  right: -5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(34vw, 440px);
+  aspect-ratio: 1;
+  color: var(--terracotta);
+  opacity: 0.28;
+  pointer-events: none;
+}
+@media (max-width: 900px) {
+  .ld-newsletter-koru { right: -22%; top: 0; transform: translateY(-18%); width: 62vw; opacity: 0.2; }
+}
