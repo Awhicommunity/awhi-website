@@ -348,3 +348,7 @@
   color: rgba(251, 246, 241, 0.72);
 }
 .ld-newsletter .form-hint a { color: var(--cream); text-decoration: underline; }
+
+/* E-Mail-Feld breit genug für den Beispielnamen */
+.ld-newsletter .cr_form-component--email { flex: 1 1 17rem; }
+.ld-newsletter .cr_form-component--email input { width: 100%; }
