@@ -189,6 +189,22 @@
     });
   }
 
+  /* ---------- Weg nach der Entlassung: Station für Station ---------- */
+  var path = document.querySelector(".ld-path");
+  if (path) {
+    path.classList.add("is-waiting");
+    ScrollTrigger.create({
+      trigger: path,
+      start: "top 75%",
+      once: true,
+      onEnter: function () {
+        path.querySelectorAll("li").forEach(function (li, i) {
+          setTimeout(function () { li.classList.add("is-on"); }, i * 280);
+        });
+      }
+    });
+  }
+
   /* ---------- Phasen-Reise: gepinnte Horizontal-Fahrt (Desktop) ---------- */
   var journey = document.querySelector("[data-journey]");
   if (journey) {
