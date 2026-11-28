@@ -324,3 +324,6 @@
 @media (max-width: 860px) {
   .ld-split { grid-template-columns: 1fr; }
 }
+
+/* Überschriften gleichmäßig umbrechen, kein einzelnes Wort in der letzten Zeile */
+.ld-h2, .ld-h3 { text-wrap: balance; }
