@@ -80,6 +80,48 @@
   border-top: 1px solid var(--line);
 }
 
+/* Fakten-Kacheln: Zahl trägt, Text erklärt. Helle Fläche mit Haarlinie
+   statt Schattenkarte — passt zur scharfen Geometrie der Seite. */
+.ld-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.6vw, 1.1rem);
+  margin: clamp(2.25rem, 5vh, 3.25rem) 0 0;
+}
+.ld-fact {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+}
+.ld-facts dt {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--terracotta-deep);
+  margin: 0 0 0.5rem;
+}
+.ld-facts dd {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.ld-sources {
+  margin: 0.85rem 0 0;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--ink-faint);
+}
+
+.ld-mission-summary { margin-top: clamp(2.5rem, 6vh, 3.75rem); }
+
+@media (max-width: 760px) {
+  .ld-facts { grid-template-columns: 1fr; }
+}
+
 /* ============================================================
    STAND HEUTE — Validierung + CTA
    ============================================================ */
