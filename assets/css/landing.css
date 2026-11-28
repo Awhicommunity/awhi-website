@@ -99,42 +99,33 @@
   text-wrap: balance;
 }
 
-/* ---------- Validierung + Austausch: keine Karte in der Karte ---------- */
-.ld-status { background: var(--cream-alt); }
-.ld-cta-block { margin-top: clamp(5rem, 12vh, 8rem); }
-.ld-cta-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.8rem, 3.6vw, 2.75rem);
-  line-height: 1.12;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-  margin: 0 0 var(--space-md);
-  text-wrap: balance;
-}
+/* ---------- Validierung + Austausch: gleicher Aufbau wie "Warum" ---------- */
+.ld-status { border-top: 1px solid var(--line); }
 .ld-avatars {
   list-style: none;
   padding: 0;
-  margin: clamp(3rem, 7vh, 4rem) auto;
+  margin: clamp(3.5rem, 9vh, 5.5rem) auto;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.5rem, 4vw, 3.5rem);
+  gap: clamp(2rem, 5vw, 4rem);
   max-width: 64rem;
   text-align: center;
 }
-.ld-avatars li { border-top: 1px solid rgba(42, 33, 28, 0.2); padding-top: var(--space-md); }
 .ld-avatars strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.2rem;
-  line-height: 1.3;
-  color: var(--ink);
-  margin-bottom: 0.6rem;
+  font-weight: 800;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--terracotta-deep);
+  margin-bottom: var(--space-sm);
+  text-wrap: balance;
 }
-.ld-avatars span { display: block; font-size: 1.02rem; line-height: 1.6; color: var(--ink-soft); text-wrap: balance; }
+.ld-avatars span { display: block; max-width: 26ch; margin-inline: auto; font-size: 1.15rem; line-height: 1.5; color: var(--ink); text-wrap: balance; }
 
 /* ---------- Newsletter: leise, nachrangig ---------- */
-.ld-newsletter { padding-block: clamp(4.5rem, 11vh, 7rem); }
+.ld-newsletter { padding-block: clamp(4.5rem, 11vh, 7rem); background: var(--cream-alt); }
 .ld-h3 {
   font-family: var(--font-display);
   font-weight: 700;
