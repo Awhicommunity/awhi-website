@@ -49,31 +49,50 @@
 .ld-hero .xp-hero-lead { margin-inline: auto; max-width: 34ch; text-wrap: balance; }
 .ld-hero .xp-hero-actions { justify-content: center; }
 
-/* ---------- Zahlen: ohne Kästen, groß ---------- */
+/* ---------- Zahlen: zwei Karten nebeneinander, auch auf dem Handy ---------- */
 .ld-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2rem, 8vw, 6rem);
-  max-width: 56rem;
-  margin: clamp(3rem, 8vh, 5rem) auto 0;
+  gap: clamp(0.6rem, 2vw, 1.25rem);
+  max-width: 58rem;
+  margin: clamp(3rem, 8vh, 4.5rem) auto 0;
   text-align: center;
+}
+.ld-fact {
+  background: var(--white);
+  border-radius: clamp(16px, 3vw, 28px);
+  padding: clamp(1.5rem, 5vw, 3.5rem) clamp(0.75rem, 3vw, 2rem);
 }
 .ld-facts dt {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(4rem, 11vw, 8rem);
+  font-size: clamp(2.6rem, 9.5vw, 6.5rem);
   line-height: 1;
   letter-spacing: -0.045em;
   color: var(--terracotta-deep);
   margin: 0 0 var(--space-sm);
 }
-.ld-facts dd {
-  margin: 0 auto;
-  max-width: 26ch;
-  font-size: 1.15rem;
-  line-height: 1.5;
+.ld-facts dd { margin: 0; }
+.ld-facts dd strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+  letter-spacing: -0.02em;
   color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+.ld-facts dd span {
+  display: block;
+  max-width: 24ch;
+  margin-inline: auto;
+  font-size: clamp(0.88rem, 1.6vw, 1.08rem);
+  line-height: 1.5;
+  color: var(--ink-soft);
   text-wrap: balance;
+  hyphens: manual;
+}
+@media (max-width: 420px) {
+  .ld-fact { padding-inline: 0.6rem; }
 }
 .ld-facts sup, .ld-sources sup { font-size: 0.65em; }
 .ld-sources {
@@ -211,7 +230,7 @@
 
 /* ---------- Mobil ---------- */
 @media (max-width: 760px) {
-  .ld-facts, .ld-avatars { grid-template-columns: 1fr; }
+  .ld-avatars { grid-template-columns: 1fr; }
   .ld-avatars { max-width: 24rem; }
   .ld-footer-row { align-items: flex-start; }
 }
